@@ -35,7 +35,7 @@ int main() {
 
 	char guess[6];
 	int attempts = 0;
-
+	
 	while (1) {
 		printf_s("your option: \n");
 		scanf_s("%5s", guess, (unsigned int)sizeof(guess));
