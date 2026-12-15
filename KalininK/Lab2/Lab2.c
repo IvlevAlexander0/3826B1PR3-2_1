@@ -55,7 +55,7 @@ int Md2()
 			while ((bu = getchar()) != '\n' && bu != EOF);
 			guess = 0;
 		}
-		if (guess == '>')
+		else if (guess == '>')
 		{
 			niz = n + 1;
 			if (ver > 1000 || niz < 1 || ver - niz < 0)
@@ -78,14 +78,9 @@ int Md2()
 			printf("You picked number: %d?\n", n);
 
 		}
-		else
+		else if (guess != '=')
 		{
 			printf("You typed something wrong, try again\n");
-			while ((bu = getchar()) != '\n' && bu != EOF);
-		}
-		if (getchar() != '\n')
-		{
-			guess = 0; 
 		}
 		c = c + 1;
 	}
