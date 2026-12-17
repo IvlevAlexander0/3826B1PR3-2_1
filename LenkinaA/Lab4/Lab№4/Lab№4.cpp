@@ -1,9 +1,7 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 
 #include <stdio.h>
-#include <math.h>
 #include <stdlib.h>
-#include<time.h>
 #include<string.h>
 #include<ctype.h>
 
@@ -12,17 +10,17 @@
 #define MAX_PRICE 10000
 #define MAX_QTY 99
 
-typedef struct Product {
+typedef struct  {
 	char barcode[5];
 	char name[101];
 	int price;
 	int discount;
-};
+}Product;
 
-typedef struct ReceiptItem {
+typedef struct  {
 	int productIndex;
 	int quantity;
-};
+} ReceiptItem;
 
 void clear() {
 	int c;
@@ -67,7 +65,7 @@ void infproduct(Product products[], int k) {
 	printf("Name: %s\n", products[k].name);
 	printf("Price: %d rub.\n", products[k].price);
 	printf("Discount: %d%%\n", products[k].discount);
-	printf("Price with discount: %.2f rub.\n", products[k].price * (100.0 - products[k].discount) / 100.0);
+	printf("Price with discount: %.2lf rub.\n", products[k].price * (100.0 - products[k].discount) / 100.0);
 	
 }
 
@@ -76,9 +74,9 @@ void printcheck(Product products[], ReceiptItem receipt[], int size) {
 		printf("The check is empty\n");
 		return;
 	}
-	int totalNoDisc = 0;
-	int totalDisc = 0;
-	int finalSum = 0;
+	double totalNoDisc = 0;
+	double totalDisc = 0;
+	double finalSum = 0;
 	printf("%-20s | %6s | %3s | %4s | %10s\n", "Name", "Price", "Qty", "Disc", "Sum");
 
 	for (int i = 0;i < size;i++) {
@@ -89,11 +87,11 @@ void printcheck(Product products[], ReceiptItem receipt[], int size) {
 		totalNoDisc += sumNo;
 		totalDisc += (sumNo - sum);
 		finalSum += sum;
-		printf("%-20s | %6s | %3s | %4s | %10s\n", products[k].name, products[k].price, q, products[k].discount, sum);
+		printf("%-20s | %6d | %3d | %4d | %10.2lf\n", products[k].name, products[k].price, q, products[k].discount, sum);
 	}
-	printf("Total without discount: %d rub.\n", totalNoDisc);
-	printf("Total discount: %.2f rub.\n", totalDisc);
-	printf("Total to pay: %.2f rub.\n", finalSum);
+	printf("Total without discount: %d rub.\n",(int) totalNoDisc);
+	printf("Total discount: %.2f rub.\n", (int)totalDisc);
+	printf("Total to pay: %.2f rub.\n",(int) finalSum);
 	
 }
 int main() {

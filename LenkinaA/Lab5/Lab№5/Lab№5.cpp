@@ -1,4 +1,4 @@
-﻿#define _CTR_SECURE_NO_WARNINGS
+﻿#define _CRT_SECURE_NO_WARNINGS
 
 #include <stdio.h>
 #include <time.h>
@@ -12,7 +12,7 @@ typedef struct {
 }person;
 
 void bubble_sort(person arr[], int n) {
-	for (int i = 0;i < n;i++) {
+	for (int i = 0;i < n-1;i++) {
 		for (int j = n - 1;j > i;--j) {
 			if (arr[j].age < arr[j - 1].age) {
 				person tpm = arr[j];
@@ -26,7 +26,7 @@ void bubble_sort(person arr[], int n) {
 void qSort(person arr[], int first, int last) {
 	int el = arr[(first + last) / 2].age;
 	int f = first, l = last;
-	while (f < l) {
+	while (f <= l) {
 		while (arr[l].age > el) {
 			l--;
 		}
@@ -69,9 +69,19 @@ int main() {
 		printf("Error opening\n");
 		return 1;
 	}
-	while (count < MAX && fscanf(file, "%s %d", people[count].name, &people[count].age)== 2){
-		count++;
+	char buf[100];
+	while (count < MAX && fgets(buf, sizeof(buf), file) != NULL) {
+		if (sscanf(buf, "%31s %d", people[count].name, &people[count].age) == 2) {
+			count++;
+		}
+		else {
+			break;
+		}
 	}
+	if (count == MAX && fgets(buf, sizeof(buf), file) != NULL) {
+		printf("Warning: file contains more than %d records. Extra ignored.\n", MAX);
+	}
+	
 	fclose(file);
 
 	if (count == 0) {
@@ -87,7 +97,7 @@ int main() {
 			printf("Exit\n");
 			break;
 		}
-		else if (choise<1 || choise<2 ){
+		else if (choise<1 || choise>2 ){
 			printf("Wrong choise\n");
 			continue;
 		}
@@ -127,7 +137,7 @@ int main() {
 		FILE* out = fopen("People_out.txt", "w");
 		if (out != NULL) {
 			for (int i = 0;i < count;i++) {
-				printf("%s %d", people[i].name, people[i].age);
+				fprintf(out,"%s %d\n", people[i].name, people[i].age);
 			}
 			fclose(out);
 			printf("Data written to People_out.txt\n");
