@@ -15,6 +15,24 @@ typedef struct Receipt {
 	int quantity;
 } Receipt;
 
+void clear_input() {
+	int c;
+	while ((c = getchar()) != '\n' && c != EOF) {
+	}
+}
+
+int check_barcode(char barcode[]) {
+	int i;
+	if (strlen(barcode) != 4) {
+		return 0;
+	}
+	for (i = 0;i < 4;i++) {
+		if (barcode[i] < '0' || barcode[i] > '9') {
+			return 0;
+		}
+	}
+	return 1;
+}
 int find_product(Product products[], int count, char barcode[]) {
 	int i;
 	for (i = 0; i < count; i++) {
@@ -32,10 +50,20 @@ void add_product(Product products[], int* count) {
 		return;
 	}
 	printf_s("enter the product name: ");
-	scanf_s(" %100[^\n]", products[*count].name);
+	if (scanf_s(" %100[^\n]", products[*count].name, (unsigned)sizeof(products[*count].name)) != 1) {
+		clear_input();
+		printf_s("incorrect name\n");
+		return;
+	}
+	clear_input();
 
 	printf_s("enter the barcode (4 digits): ");
-	scanf_s("%4s", products[*count].barcode);
+	scanf_s("%4s", products[*count].barcode, (unsigned)sizeof(products[*count].barcode));
+	if (getchar() != '\n') {
+		clear_input();
+		printf_s("mistake! the barcode must contain 4 digits\n");
+		return;
+	}
 
 	if (strlen(products[*count].barcode) != 4) {
 		printf_s("mistake! The barcode must contain 4 digits\n");
@@ -49,17 +77,26 @@ void add_product(Product products[], int* count) {
 		}
 	}
 
+	if (find_product(products, *count, products[*count].barcode) != -1) {
+		printf_s("mistake! a product with this barcode already exists\n");
+		return;
+	}
+
 		printf_s("enter the price: ");
 		if (scanf_s("%d", &products[*count].price) != 1 || products[*count].price <= 0) {
+			clear_input();
 			printf_s("incorrect price\n");
 			return;
 		}
+		clear_input();
 
 		printf_s("enter the discount: ");
 		if (scanf_s("%d", &products[*count].discount) != 1 || products[*count].discount < 0 || products[*count].discount > 50) {
+			clear_input();
 			printf_s("incorrect discount\n");
 			return;
 		}
+		clear_input();
 
 		(*count)++;
 		printf_s("the product has been successfully added!\n");
@@ -71,6 +108,16 @@ void add_product(Product products[], int* count) {
 
 		printf_s("Enter the product barcode: ");
 		scanf_s("%4s", barcode, (unsigned)sizeof(barcode));
+		if (getchar() != '\n') {
+			clear_input();
+			printf_s("mistake! the barcode must contain 4 digits\n");
+			return;
+		}
+
+		if (!check_barcode(barcode)) {
+			printf_s("mistake! the barcode must contain 4 digits and only numbers\n");
+			return;
+		}
 
 		index = find_product(products, count, barcode);
 		if (index == -1) {
@@ -93,6 +140,17 @@ void add_product(Product products[], int* count) {
 		
 		printf_s("enter the product barcode: ");
 		scanf_s("%4s", barcode, (unsigned)sizeof(barcode));
+		if (getchar() != '\n') {
+			clear_input();
+			printf_s("mistake! the barcode must contain 4 digits\n");
+			return;
+		}
+
+		if (!check_barcode(barcode)) {
+			printf_s("mistake! the barcode must contain 4 digits and only numbers\n");
+			return;
+		}
+
 		index = find_product(products, count, barcode);
 		if (index == -1) {
 			printf_s("the item was not found\n");
@@ -100,9 +158,11 @@ void add_product(Product products[], int* count) {
 		}
 		printf_s("enter the quantity: ");
 		if (scanf_s("%d", &quantity) != 1 || quantity <= 0) {
+			clear_input();
 			printf_s("incorrect quantity\n");
 			return;
 		}
+		clear_input();
 
 		for (i = 0; i < *receipt_count;i++) {
 			if (receipt[i].index == index) {
@@ -127,20 +187,35 @@ void add_product(Product products[], int* count) {
 		int total = 0;
 		int sum;
 		int final_price;
+		int total_without_discount = 0;
+		int total_discount = 0;
+		int discount_sum;
+
+		if (receipt_count == 0) {
+			printf_s("the check is empty\n");
+			return;
+		}
 
 		printf_s("check\n");
 
 		for (i = 0;i < receipt_count;i++) {
 			int index = receipt[i].index;
 			sum = products[index].price * receipt[i].quantity;
-			final_price = sum - sum * products[index].discount / 100;
-			printf_s("%s\n", products[index].name);
+			discount_sum = sum * products[index].discount / 100;
+			final_price = sum - discount_sum;
+			printf_s("name: %s\n", products[index].name);
+			printf_s("price: %d\n", products[index].price);
+			printf_s("discount: %d\n", products[index].discount);
 			printf_s("quantity: %d\n", receipt[i].quantity);
 			printf_s("sum: %d\n", final_price);
 
 			total += final_price;
+			total_without_discount += sum;
+			total_discount += discount_sum;
 		}
 		printf_s("------------------------\n");
+		printf_s("total cost of goods: %d\n", total_without_discount);
+		printf_s("total discount: %d\n", total_discount);
 		printf_s("total: %d\n", total);
 		printf_s("========================\n");
 
@@ -148,10 +223,10 @@ void add_product(Product products[], int* count) {
 
 	int main() {
 		Product products[MAX] = {
-			{ "1234","bread",50,0 },
+			{ "1234","bread",50,5 },
 			{ "2345", "milk", 90,5 },
 			{ "3456", "cheese",300,10 },
-			{ "4567","apple",120,0 },
+			{ "4567","apple",120,5 },
 			{ "5678","chokolate",100, 15 }
 		};
 		Receipt receipt[MAX];
@@ -161,7 +236,7 @@ void add_product(Product products[], int* count) {
 		int answer;
 
 		do {
-			printf_s("\n===== электронная касса =====\n");
+			printf_s("\n===== electronic cash =====\n");
 			printf_s("1.add a product\n");
 			printf_s("2.find the product\n");
 			printf_s("3.add an item to the checkout\n");
@@ -170,7 +245,12 @@ void add_product(Product products[], int* count) {
 			printf_s("0.exit\n");
 
 			printf_s("Choose an action: ");
-			scanf_s("%d", &choice);
+			if (scanf_s("%d", &choice) != 1) {
+				clear_input();
+				printf_s("incorretc menu item\n");
+				continue;
+			}
+			clear_input();
 
 			if (choice == 1) {
 				add_product(products, &count);
@@ -185,17 +265,29 @@ void add_product(Product products[], int* count) {
 				print_receipt(products, receipt, receipt_count);
 			}
 			else if (choice == 5) {
+				if (receipt_count == 0) {
+					printf_s("the check is empty\n");
+					continue;
+				}
 				print_receipt(products, receipt, receipt_count);
 
 				printf_s("start a new check? (1 - yes, 2 - no): ");
-				scanf_s("%d", &answer);
+				if (scanf_s("%d", &answer) != 1) {
+					clear_input();
+					printf_s("incorrect answer\n");
+					continue;
+				}
+				clear_input();
 
-				if (answer == 0) {
+				if (answer == 2) {
 					choice = 0;
 				}
 				else if (answer == 1) {
 					receipt_count = 0;
 					printf_s("A new check has been created\n");
+				}
+				else {
+					printf_s("incorrect answer\n");
 				}
 			}
 			else if (choice == 0) {
@@ -207,16 +299,3 @@ void add_product(Product products[], int* count) {
 		} while (choice != 0);
 		return 0;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
