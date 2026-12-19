@@ -1,0 +1,9 @@
+Vladimir 45
+Alex 23
+Elena 33
+Andrey 16
+Danil 27
+Petr 83Maria 10
+Pavel 41
+Varvara 4
+Ksenia 19
