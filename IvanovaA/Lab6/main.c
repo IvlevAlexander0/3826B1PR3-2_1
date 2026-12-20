@@ -62,6 +62,36 @@ double my_exp(double x, double eps, int n, int* count)
 	return sum;
 }
 
+void clear_buf()
+{
+	int c;
+	while ((c = getchar()) != '\n' && c != EOF);
+}
+
+int read_int()
+{
+	int a;
+	while (scanf("%d", &a) != 1)
+	{
+		printf("Wrong! Enter int number: ");
+		clear_buf();
+	}
+	clear_buf();
+	return a;
+}
+
+double read_double()
+{
+	double a;
+	while (scanf("%lf", &a) != 1)
+	{
+		printf("Wrong! Enter number: ");
+		clear_buf();
+	}
+	clear_buf();
+	return a;
+}
+
 int main()
 {
 	Func funcs[3] = {
@@ -82,7 +112,7 @@ int main()
 		printf("2-serial experiment\n");
 		printf("0-exit\n");
 		printf("Mode: ");
-		scanf("%d", &mode);
+		mode = read_int();
 
 		if (mode != 1 && mode != 2)
 		{
@@ -95,7 +125,7 @@ int main()
 			printf("%d - %s\n", i + 1, funcs[i].name);
 		}
 		printf("Your choice: ");
-		scanf("%d", &choice);
+		choice = read_int();
 
 		if (choice < 1 || choice > 3)
 		{
@@ -107,7 +137,7 @@ int main()
 		etalon = funcs[choice - 1].etalon;
 
 		printf("Enter x: ");
-		scanf("%lf", &x);
+		x = read_double();
 		real = (*etalon)(x);
 
 		if (mode == 1)
@@ -115,13 +145,13 @@ int main()
 			do
 			{
 				printf("Accuracy (from 0.000001): ");
-				scanf("%lf", &eps);
+				eps = read_double();
 			} while (eps < 0.000001);
 
 			do
 			{
 				printf("Max number of terms N(1..1000): ");
-				scanf("%d", &n);
+				n = read_int();
 			} while (n < 1 || n > 1000);
 
 			res = (*ptr)(x, eps, n, &count);
@@ -135,11 +165,11 @@ int main()
 			do
 			{
 				printf("Numbers of experiments NMax(1..25): ");
-				scanf("%d", &nmax);
+				nmax = read_int();
 			} while (nmax < 1 || nmax>25);
 
 			printf("\nReference value: %.10f\n\n", real);
-			printf("| % 9s | % 16s | % 16s | \n", "Terms", "Estimate", "Difference");
+			printf("| % 9s | % 16s | % 16s |\n", "Terms", "Estimate", "Difference");
 
 			for (i = 1; i <= nmax; i++)
 			{
