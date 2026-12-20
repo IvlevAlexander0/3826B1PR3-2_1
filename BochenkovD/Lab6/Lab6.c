@@ -75,6 +75,7 @@ double get_Taylor(int func, double x, double acc, int max_n, int* count) {
 	if (func == 3) {
 		return Taylor_exp(x, acc, max_n, count);
 	}
+	return 0.0;
 }
 
 int main() {
@@ -90,7 +91,7 @@ int main() {
 		}
 		switch (mode) {
 		case 1:
-			printf("\nSelect a function:\n1. cos(x)\n2. sin(x)\n3. exp(x)\nYour choice: ");
+			printf("\nSelect a function:\n1. sin(x)\n2. cos(x)\n3. exp(x)\nYour choice: ");
 			while (scanf("%d", &func) != 1 || func < 1 || func > 3) {
 				int c;
 				while ((c = getchar()) != '\n' && c != EOF) {}
@@ -99,13 +100,13 @@ int main() {
 			printf("\nSpecify the x coordinate: ");
 			while (scanf("%lf", &x) != 1) {
 				int c;
-				while ((c = getchar()) != '\n' && c != 'EOF') {}
+				while ((c = getchar()) != '\n' && c != EOF) {}
 				printf("Error.Enter a number: ");
 			}
 			printf("\nSpecify the calculation accuracy (from 0.000001): ");
 			while (scanf("%lf", &acc) != 1 || acc < 0.000001) {
 				int c;
-				while ((c = getchar()) != '\n' && c != 'EOF') {}
+				while ((c = getchar()) != '\n' && c != EOF) {}
 				printf("Error.Enter a number greater than 0.000001: ");
 			}
 			printf("\nSpecify the maximum number of elements in the series (from 1 to 1000): ");
@@ -124,7 +125,7 @@ int main() {
 			printf("4.The number of addends: %d\n", count);
 			break;
 		case 2:
-			printf("\nSelect a function:\n1. cos(x)\n2. sin(x)\n3. exp(x)\nYour choice: ");
+			printf("\nSelect a function:\n1. sin(x)\n2. cos(x)\n3. exp(x)\nYour choice: ");
 			while (scanf("%d", &func) != 1 || func < 1 || func > 3) {
 				int c;
 				while ((c = getchar()) != '\n' && c != EOF) {}
@@ -133,7 +134,7 @@ int main() {
 			printf("\nSpecify the x coordinate: ");
 			while (scanf("%lf", &x) != 1) {
 				int c;
-				while ((c = getchar()) != '\n' && c != 'EOF') {}
+				while ((c = getchar()) != '\n' && c != EOF) {}
 				printf("Error.Enter a number: ");
 			}
 			printf("\nEnter the number of experiments (from 1 to 25): ");
@@ -152,13 +153,13 @@ int main() {
 
 			for (i = 1; i <= nmax; i++) {
 				if (func == 1) {
-					if (i == 1) term = 1.0;
-					else term = -term * x * x / ((2 * i - 2) * (2 * i - 1));
+					if (i == 1) term = x;
+					else term = -term * x * x / ((2 * i - 2) * (2 * i));
 					sum += term;
 				}
 				else if (func == 2) {
-					if (i == 1) term = x;
-					else term = -term * x * x / ((2 * i - 1) * (2 * i));
+					if (i == 1) term = 1.0;
+					else term = -term * x * x / ((2 * i - 2) * (2 * i - 1));
 					sum += term;
 				}
 				else if (func == 3) {
@@ -168,10 +169,9 @@ int main() {
 				}
 				double diff1 = fabs(sum - ref1);
 				printf("%21d | %20f | %10f\n", i, sum, diff1);
-				break;
 			}
 		}
-		printf("\nDo you want to continue?\n1.Yes\n2.No\nYour choice: ");
+		printf("\n\nDo you want to continue?\n1.Yes\n2.No\nYour choice: ");
 		while (scanf("%d", &again) != 1 || (again != 1 && again != 2)) {
 			int c;
 			while ((c = getchar()) != '\n' && c != EOF) {}
