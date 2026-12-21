@@ -29,6 +29,8 @@ int main(void) {
         do {
             randomnum = rand() % 10;
             dupl = 0;
+            if (position == 0 && randomnum == 0)
+                dupl = 1;
             for (check_position = 0; check_position < position; check_position++)
                 if (secret_number[check_position] == '0' + randomnum)
                     dupl = 1;
@@ -42,7 +44,13 @@ int main(void) {
         printf("Your turn: ");
         scanf("%5s", player_guess);
 
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+
         int is_valid = 1;
+        if (player_guess[0] == '0')
+            is_valid = 0;
+
         for (position = 0; position < number_length; position++) {
             if (player_guess[position] < '0' || player_guess[position] > '9')
                 is_valid = 0;
@@ -53,7 +61,7 @@ int main(void) {
         if (player_guess[number_length] != '\0')
             is_valid = 0;
         if (!is_valid) {
-            printf("Need %d different nums.\n", number_length);
+            printf("Need %d different nums (not starting with 0).\n", number_length);
             continue;
         }
 
