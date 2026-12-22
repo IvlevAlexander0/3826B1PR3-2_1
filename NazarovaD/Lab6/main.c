@@ -24,7 +24,7 @@ int read_int() {
 
 double read_double() {
 	double a;
-	while (scanf("%lf", &a) != 1) {
+	while (scanf("%lf", &a) != 1 || !isfinite(a)) {
 		printf("wrong! enter double number: ");
 		clear();
 	}
@@ -32,19 +32,21 @@ double read_double() {
 	return a;
 }
 
-double taylor_sin(double x, int n, double eps, int *count) {
+double taylor_sin(double x, int n, double eps, int* count) {
 	double sum = 0.0;
 	double term = x;
 	int k = 1;
+	int count_terms = 0;
 	while (k <= n) {
 		sum += term;
+		count_terms++;
 		if (eps > 0 && fabs(term) < eps) {
 			break;
 		}
 		term = term * (-x * x) / ((2.0 * k) * (2.0 * k + 1.0));
 		k++;
 	}
-	*count = k;
+	*count = count_terms;;
 	return sum;
 }
 
@@ -52,15 +54,17 @@ double taylor_cos(double x, int n, double eps, int* count) {
 	double sum = 0.0;
 	double term = 1.0;
 	int k = 1;
+	int count_terms = 0;
 	while (k <= n) {
 		sum += term;
+		count_terms++;
 		if (eps > 0 && fabs(term) < eps) {
 			break;
 		}
 		term = term * (-x * x) / ((2.0 * k - 1.0) * (2.0 * k));
 		k++;
 	}
-	*count = k;
+	*count = count_terms;
 	return sum;
 }
 
@@ -68,15 +72,17 @@ double taylor_exp(double x, int n, double eps, int* count) {
 	double sum = 0.0;
 	double term = 1.0;
 	int k = 1;
+	int count_terms = 0;
 	while (k <= n) {
 		sum += term;
+		count_terms++;
 		if (eps > 0 && fabs(term) < eps) {
 			break;
 		}
 		term = term * x / k;
 		k++;
 	}
-	*count = k;
+	*count = count_terms;;
 	return sum;
 }
 
@@ -86,7 +92,8 @@ int main() {
 
 	int mode, choice, n, used;
 	double x, eps;
-	printf("1 - single calculation\n 2 - series experiment\n");
+	printf("1 - single calculation\n");
+	printf("2 - series experiment\n");
 	printf("enter mode: ");
 	mode = read_int();
 	while (mode < 1 || mode > 2) {
@@ -94,7 +101,9 @@ int main() {
 		mode = read_int();
 	}
 
-	printf("1 - sin(x)\n 2 - cos(x)\n 3 - exp(x)\n");
+	printf("1 - sin(x)\n");
+	printf("2 - cos(x)\n");
+	printf("3 - exp(x)\n");
 	printf("choose function: ");
 	choice = read_int();
 	while (choice < 1 || choice > 3) {
@@ -135,7 +144,10 @@ int main() {
 
 		double ref = (*ptr_std)(x);
 		double res = (*ptr_tay)(x, n, eps, &used);
-		printf("%5d | %.8lf | %.8lf\n", used, res, fabs(ref - res));
+		printf("reference value: %.8lf\n", ref);
+		printf("calculated value: %8.lf\n", res);
+		printf("difference: %8.lf\n", fabs(ref - res));
+		printf("number of terms: %d\n", used);
 	}
 	else {
 		printf("enter nmax(1 ... 25): ");
@@ -145,11 +157,11 @@ int main() {
 			n = read_int();
 		}
 		double ref = (*ptr_std)(x);
-		printf("reference: %.8lf\n", ref);
-		printf("terms | estimate | diff\n");
+		printf("\nreference value: %.8lf\n", ref);
+		printf("\nnumber of terms | calculated value | difference\n");
 		for (int i = 1; i <= n; i++) {
 			double res = (*ptr_tay)(x, i, 0.0, &used);
-			printf("%5d | %.8lf | %.8lf\n", used, res, fabs(ref - res));
+			printf("%16d | %16.8lf | %.8lf\n", i, res, fabs(ref - res));
 		}
 	}
 	return 0;

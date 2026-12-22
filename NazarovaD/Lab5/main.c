@@ -12,6 +12,13 @@ typedef struct Person {
 } Person;
 
 int order = 1;
+
+void clear_input() {
+	int c;
+	while ((c = getchar() != '\n' && c != EOF)) {
+	}
+}
+
 void Bubble_sort(Person arr[], const size_t n) {
 	for (int i = 0; i < n;++i) {
 		for (int j = n - 1;j > i;--j) {
@@ -80,6 +87,11 @@ int main() {
 	}
 
 	while (n < MAX && fscanf(fin, "%32s %d", people[n].name, &people[n].age) == 2) {
+		if (people[n].age <= 0 || people[n].age > 150) {
+			printf("error: incorrect age in line %d\n");
+			fclose(fin);
+			return 1;
+		}
 		n++;
 	}
 	fclose(fin);
@@ -92,7 +104,12 @@ int main() {
 	while (1) {
 		print_menu();
 		printf("choose an action: ");
-		scanf("%d", &type);
+		if (scanf("%d", &type) != 1) {
+			clear_input();
+			printf("incorrect input! enter number 0, 1 or 2\n");
+			continue;
+		}
+		clear_input();
 
 		if (type == 0) {
 			break;
@@ -104,6 +121,13 @@ int main() {
 
 		printf("select order(1 - ascending, 2 - descending): ");
 		scanf("%d", &order);
+
+		if (scanf("%d", &order) != 1 || (order != 1 && order != 2)) {
+			clear_input();
+			printf("incorrect order! enter 1 or 2\n");
+			continue;
+		}
+		clear_input();
 
 		for (int i = 0; i < n; i++) {
 			copy[i] = people[i];
