@@ -1,0 +1,10 @@
+Vladimir 38
+Alex 23
+Den 85
+Olga 15
+Ivan 45
+Maria 30
+Petr 19
+Anna 67
+Egor 12
+Kate 28

@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Элементы решения/">
+    <File Path="main.c" />
+  </Folder>
+  <Project Path="Lab5.vcxproj" Id="7be75485-ad78-4d84-af28-1a247efbbfac" />
+</Solution>
