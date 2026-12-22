@@ -2,9 +2,6 @@
 #include<stdio.h>
 #define MAX_PEOPLE 50
 #include <time.h>
-
-
-
 typedef struct {
     char name[33];
     int age;
@@ -59,10 +56,7 @@ void bubbleSort(person people[], int count, int ascending)
                 people[j + 1] = temp;
             }
         }
-
     }
-  
-
 }
 
 
@@ -71,8 +65,7 @@ int main()
     person people[MAX_PEOPLE];
     person originalPeople[MAX_PEOPLE];
     int count = 0;
-    FILE *file = fopen("People_in.txt", "r");
-
+    FILE* file = fopen("people_in.txt", "r");
 
     if (file == NULL)
     {
@@ -99,25 +92,12 @@ int main()
         }
     }
 
-
-
-
-
-
-
-
-
-
     fclose(file);
 
     if (count < 10) {
         printf("the people in the file are less than 10\n");
         return 1;
     }
-
-
-
-
 
     for (int i = 0; i < count; i++)
     {
@@ -137,9 +117,6 @@ int main()
         {
             people[i] = originalPeople[i];
         }
-
-
-
         int ascending;
 
         printf("\nChoose sorting order:\n");
@@ -148,18 +125,12 @@ int main()
         printf("Your choice: ");
 
         scanf("%d", &ascending);
-
-
-
         if (ascending != 1 && ascending != 2)
         {
             printf("Invalid choice!\n");
             return 1;
         }
     
-
-
-
     int sortChoice;
 
     printf("\nChoose sorting algorithm:\n");
@@ -226,18 +197,3 @@ int main()
     } while (again == 1);
  
 }
-
-    
-
-
-
-
-    
-
-
-
-
-
-
-
-
