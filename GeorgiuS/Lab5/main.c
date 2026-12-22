@@ -12,7 +12,7 @@ typedef struct Person {
 
 void bubble_sort(Person arr[], int n, int asc) {
 	Person tmp;
-	for (int i =0; i <n-1;i++){
+	for (int i = 0; i < n - 1;i++) {
 		for (int j = 0; j < n - 1 - i; j++) {
 			int need_swap = 0;
 			if (asc == 1) {
@@ -76,6 +76,50 @@ void insertion_sort(Person arr[], int n, int asc) {
 	}
 }
 
+void quick_sort(Person arr[], int left, int right, int asc) {
+	if (left >= right) {
+		return;
+	}
+	int pivot = arr[(left + right) / 2].age;
+	int i = left;
+	int j = right;
+	Person tmp;
+
+	while (i <= j) {
+		if (asc == 1) {
+			while (arr[i].age < pivot) {
+				i++;
+			}
+			while (arr[j].age > pivot) {
+				j--;
+			}
+		}
+		else {
+			while (arr[i].age > pivot) {
+				i++;
+			}
+			while (arr[j].age < pivot) {
+				j--;
+			}
+		}
+		if (i <= j) {
+			tmp = arr[i];
+			arr[i] = arr[j];
+			arr[j] = tmp;
+			i++;
+			j--;
+		}
+	}
+
+	if (left < j) {
+		quick_sort(arr, left, j, asc);
+	}
+	if (i < right) {
+		quick_sort(arr, i, right, asc);
+	}
+}
+
+
 int main() {
 	Person base[MAX_PEOPLE];
 	int n = 0;
@@ -97,6 +141,8 @@ int main() {
 		return 1;
 	}
 	int method, order;
+	char ch;
+	char c;
 	Person arr[MAX_PEOPLE];
 
 	while (1) {
@@ -104,30 +150,29 @@ int main() {
 		printf("1-bubble sort\n");
 		printf("2-selection sort\n");
 		printf("3-insertion sort\n");
+		printf("4-quick sort\n");
 		printf("0-exit\n");
 
-		if (scanf("%d", &method) != 1) {
+		if (scanf("%d%c", &method, &ch) != 2 || ch != '\n') {
 			printf("input error. enter a number\n");
-			while (getchar() != '\n');
+			while ((c = getchar()) != '\n' && c != EOF);
 			continue;
 		}
-		while (getchar() != '\n');
 
 		if (method == 0) {
 			break;
 		}
-		if (method < 1 || method>3) {
+		if (method < 1 || method>4) {
 			printf("invalid choice\n");
 			continue;
 		}
 		while (1) {
 			printf("choose order (1-ascending, 2-descending):\n");
-			if (scanf("%d", &order) != 1) {
+			if (scanf("%d%c", &order, &ch) != 2 || ch != '\n') {
 				printf("input error. enter 1 or 2\n");
-				while (getchar() != '\n');
+				while ((c = getchar()) != '\n' && c != EOF);
 				continue;
 			}
-			while (getchar() != '\n');
 			if (order == 1 || order == 2) {
 				break;
 			}
@@ -153,6 +198,9 @@ int main() {
 		}
 		else if (method == 3) {
 			insertion_sort(arr, n, asc);
+		}
+		else if (method == 4) {
+			quick_sort(arr, 0, n - 1, asc);
 		}
 
 		clock_t end = clock();
