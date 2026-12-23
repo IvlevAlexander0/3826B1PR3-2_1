@@ -151,22 +151,12 @@ int main() {
 			printf("\nReference value: %lf\n", ref1);
 			printf("\nThe number of addends | The calculated value | Difference\n");
 
-			for (i = 1; i <= nmax; i++) {
-				if (func == 1) {
-					if (i == 1) term = x;
-					else term = -term * x * x / ((2 * i - 2) * (2 * i));
-					sum += term;
-				}
-				else if (func == 2) {
-					if (i == 1) term = 1.0;
-					else term = -term * x * x / ((2 * i - 2) * (2 * i - 1));
-					sum += term;
-				}
-				else if (func == 3) {
-					if (i == 1) term = 1.0;
-					else term = term * x / (i - 1);
-					sum += term;
-				}
+			for (int i = 1; i <= nmax; i++) {
+				double approx = get_Taylor(func, x, 0.0, i, &count);
+				double diff1 = fabs(approx - ref1);
+				printf("%21d | %20f | %10f\n", i, approx, diff1);
+			}
+
 				double diff1 = fabs(sum - ref1);
 				printf("%21d | %20f | %10f\n", i, sum, diff1);
 			}
