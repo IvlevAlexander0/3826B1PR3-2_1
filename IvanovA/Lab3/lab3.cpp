@@ -16,12 +16,22 @@ int main(void) {
 
     srand(time(NULL));
 
+    int scan_result;
     do {
         printf("Number length (2-5): ");
-        scanf("%d", &number_length);
-        if (number_length < 2 || number_length > 5)
+        scan_result = scanf("%d", &number_length);
+
+        if (scan_result == EOF) {
+            return 1;
+        }
+
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+
+        if (scan_result != 1 || number_length < 2 || number_length > 5) {
             printf("Need 2-5 nums.\n");
-    } while (number_length < 2 || number_length > 5);
+        }
+    } while (scan_result != 1 || number_length < 2 || number_length > 5);
 
     for (position = 0; position < number_length; position++) {
         int randomnum;
