@@ -1,0 +1,10 @@
+Sasha 40
+Vlad 38
+Maria 32
+Alex 23
+Anna 20
+Vasya 19
+Natasha 15
+Den 15
+Diana 10
+Nastya 3
